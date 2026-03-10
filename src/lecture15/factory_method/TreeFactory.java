@@ -1,4 +1,4 @@
-package lecture03.static_globals.factory_methods;
+package lecture15.factory_method;
 
 public class TreeFactory {
     //@ I metodi di questa classe contengono la logica, e la complessita` legata a creare un certo tipo di albero

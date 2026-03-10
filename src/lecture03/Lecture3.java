@@ -7,8 +7,6 @@ import lecture03.ackages.blocks.TNT;
 import lecture03.ackages.entities.Witch;
 import lecture03.static_globals.DragonEgg;
 import lecture03.static_globals.GameConstants;
-import lecture03.static_globals.factory_methods.Tree;
-import lecture03.static_globals.factory_methods.TreeFactory;
 
 //@ # Lezione 3
 public class Lecture3 {
@@ -25,7 +23,6 @@ public class Lecture3 {
         System.out.println("---------------- Static ----------------");
         staticExample();
         singletonExample();
-        factoryMethodExample();
     }
 
     //@ ## Packages
@@ -137,7 +134,7 @@ public class Lecture3 {
     //@ Il metodo `finalExample()` alloca oggetti con campi `final`. Il codice commentato non puo` essere decommentato, o dara` errore
     public static void finalExample() {
         FinalPlayer fp = new FinalPlayer();
-        // fp.name = "Steeeve";
+//        fp.name = "Steeeve";
 
         ToolTier currentTier = ToolTier.DIAMOND;
         System.out.println("Selected: " + currentTier);
@@ -179,11 +176,11 @@ public class Lecture3 {
         GameConstants g = new GameConstants();
         //QUIZ: Quali di queste righe si puo` decommentare?
         //@ ---
-        // int c = GameConstants.MAX_STACK_SIZE;
-        // int s = g.SMALL_MAX_STACK_SIZE;
-        // GameConstants.method();
-        // g.method();
-        // g.printMOTD();
+        int c = GameConstants.MAX_STACK_SIZE;
+        int s = g.SMALL_MAX_STACK_SIZE;
+//        GameConstants.method();
+        g.method();
+        g.printMOTD();
 
         //@ Le variabili statiche possono mutare
         //QUIZ: Come possiamo prevenire questa riga?
@@ -231,33 +228,6 @@ public class Lecture3 {
         //QUIZ: cosa stampa?
         //@ ---
     }
-
-    //@ #### Factory method
-    //@ Il factory method e` un design pattern che serve per raggruppare la logica di costruzione di certi oggetti
-    //@ Pensate agli alberi di Minecraft: hanno un tronco di una certa lunghezza, e una chioma semi-sferica ... se sono Oak o Birch. Ma se sono Dark Oak o Spruce, sono alti e hanno il tronco spesso, se sono Mangrovie, sono molto ramificate, nella savana sono sbilenchi, nella giungla hanno i rampicanti
-    //@ Mettere tutta questa logica in un costruttore lo rende molto complesso
-    //@ Per semplificare il codice, si preferisce creare un Factory Method, cioe` una classe che contiene i metodi per creare gli oggetti complessi -- in questo caso gli Alberi
-
-    //@ La classe il cui costruttore diverrebbe troppo complesso ottiene un costruttore PackagePrivate, ma il suo tipo rimane pubblico e conosciuto a tutti
-    //@ Nello stesso package della classe si crea la classe factory
-    //@ Nella classe factory si creano metodi `static` che contengono la logica complessa di costruzione degli oggetti
-    //@ In questo modo, solo la classe factory (assumendo non ce ne siano altre nel package, come qui) puo` chiamare il costruttore della classe complessa
-
-    //@ Vediamo la classe `Tree`, col costruttore package-private
-    //@ Vediamo la classe `TreeFactory`, che contiene i costruttori, gli unici metodi che ritornano un `Tree`
-    private static void factoryMethodExample() {
-        Tree t1 = TreeFactory.createDarkOak();
-        Tree t2 = TreeFactory.createBirch();
-
-        System.out.println("Factory created: " + t1.type);
-        System.out.println("Factory created: " + t2.type);
-    }
-    //QUIZ: Guardate la classe `Tree_Bad`. Perche` e` 'bad'?
-    //@ ---
-    // factory method nella stessa classe
-    // String invece che enums
-    // tipo non final
-    // height pubblica e liberamente modificabile
 
     //@ ## Link Utili
     //@ -

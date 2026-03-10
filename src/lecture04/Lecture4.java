@@ -173,6 +173,8 @@ public class Lecture4 {
 
         Player p1 = new Player();
         Player p2 = new Player();
+        //@ update di campo diretto
+        p2.username = "steve";
         //@ Aggiornare il layout durante la chiamata a `setPoisoned`
         p1.setPoisoned(true);
         //@ Aggiornare il layout:

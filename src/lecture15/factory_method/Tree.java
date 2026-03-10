@@ -1,4 +1,4 @@
-package lecture03.static_globals.factory_methods;
+package lecture15.factory_method;
 
 public class Tree {
     //@ Mettiamo la Enum dentro la classe perche` e` rilevante solo per i Tree

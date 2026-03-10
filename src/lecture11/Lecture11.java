@@ -10,11 +10,14 @@ import lecture11.templateMethod.GlassBlock;
 //@ # Lezione 11
 public class Lecture11 {
     public static void main(String[] args) {
+        //@ BT: Analyse
         System.out.println("---------------- Object Memory Layout: la v-table ----------------");
         vtableTest();
+        //@ BT: Understand, Analyse
         System.out.println("---------------- Instanceof e casting ----------------");
         castingAndInstanceof();
         runBadInstanceExample();
+        //@ BT: Understand, Evaluate
         System.out.println("---------------- Il pattern Template Method ----------------");
         runTemplateExample();
     }
@@ -47,10 +50,13 @@ public class Lecture11 {
 
     //@ ---
     //@ | 0x010000 |
+    //@ | :---: |
     //@ ---
     //@ | 0x0A0000 |
+    //@ | :---: |
     //@ ---
     //@ | 0x0B0000 |
+    //@ | :---: |
     //@ ---
 
     //@ Ora simuliamo l'esecuzione dei metodi di `Miner`

@@ -1,4 +1,4 @@
-package lecture03.static_globals.factory_methods;
+package lecture15.factory_method;
 
 //@ Una classe fatta male
 public class Tree_Bad {
